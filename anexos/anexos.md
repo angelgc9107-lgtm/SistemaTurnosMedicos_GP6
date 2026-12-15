@@ -8,3 +8,4 @@
 - [Anexo - Fundamentos del Diseño Orientado a Objetos - Mesa N° 645004 - Barrionuevo Luciano](/anexos/fundamentos-doo-mesa-645004-matricula-156398/fundamentos-doo.md)
 - [Anexo - Fundamentos del Diseño Orientado a Objetos - Mesa N° 645004 - Piastrellini Thiago](/anexos/fundamentos-doo-mesa-645004-matricula-158097/fundamentos-doo.md)
 - [Anexo - Fundamentos del Diseño Orientado a Objetos - Mesa N° 645004 - Diaz Alan](/anexos/fundamentos-doo-mesa-645004-matricula-152841/fundamentos-doo.md)
+- [Anexo - Fundamentos del Diseño Orientado a Objetos - Mesa N° 660074 - Piastrellini Thiago](/anexos/fundamentos-doo-mesa-660074-matricula-158097/fundamentos-doo.md)
