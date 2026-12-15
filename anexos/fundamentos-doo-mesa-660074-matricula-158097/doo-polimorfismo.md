@@ -139,6 +139,7 @@ public class ServicioNotificacion {
     }
 }
 ```
+> Pseudocódigo con sintaxis de Java: ilustra el diseño del proyecto y no busca ser código compilable.
 
 ### Justificación técnica del código
 
