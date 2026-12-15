@@ -140,4 +140,10 @@ public class GestorBloqueos {
 - **OCP (Abierto/Cerrado):** como el estado interno no está expuesto, se puede cambiar su representación (por ejemplo, pasar `estado` de `String` a un `enum EstadoTurno`) sin modificar las clases que usan `Turno`.
 - **LSP (Sustitución de Liskov):** cuando una subclase hereda, no puede saltearse las validaciones de la clase base porque los atributos son privados; esto ayuda a que las subclases respeten los invariantes de la base.
 
+## 7. Relación con los patrones de diseño
+
+- **Adapter:** cada adaptador (`AdaptadorWhatsApp`, `AdaptadorEmail`, `AdaptadorSMS`) encapsula la API de su proveedor externo (`WhatsAppGateway`, `EmailGateway`, `SMSGateway`). El resto del sistema no conoce esas APIs.
+- **Factory Method:** encapsula la lógica de creación de turnos dentro del creador (`CreadorTurno`), de modo que el cliente no hace `new` de las clases concretas.
+- **Strategy:** cada estrategia de vista encapsula su forma de armar la agenda (diaria o semanal) detrás de `IEstrategiaVistaAgenda`.
+
 [← Anterior: Abstracción](doo-abstraccion.md) · [Volver al índice](fundamentos-doo.md) · [Siguiente: Herencia →](doo-herencia.md)

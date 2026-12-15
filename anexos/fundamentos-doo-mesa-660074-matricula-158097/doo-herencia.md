@@ -152,4 +152,10 @@ El proyecto tiene otra jerarquía en los diagramas de [OCP](../../diagramas/01-d
 - **OCP (Abierto/Cerrado):** si el consultorio incorpora un nuevo rol (por ejemplo, un enfermero), se agrega una nueva subclase de `Persona` sin modificar `Persona` ni las subclases existentes.
 - **SRP (Responsabilidad Única):** cada subclase solo agrega las responsabilidades de su rol; lo común queda en una sola clase.
 
+## 7. Relación con los patrones de diseño
+
+- **Factory Method:** se apoya en dos jerarquías de herencia: `CreadorTurno` (abstracto) con sus creadores concretos (`CreadorTurnoConsulta`, `CreadorTurnoPrimeraVez`, `CreadorTurnoControl`), y `Turno` (abstracto) con sus subclases. Cada creador concreto hereda de `CreadorTurno` y redefine `crearTurno()`.
+- **Strategy y Adapter:** usan herencia **de interfaz** (realización, `implements`): `EstrategiaVistaDiaria` y `EstrategiaVistaSemanal` implementan `IEstrategiaVistaAgenda`; los adaptadores implementan `INotificadorCanal`. En UML se dibuja con línea punteada y triángulo vacío.
+
+
 [← Anterior: Encapsulamiento](doo-encapsulamiento.md) · [Volver al índice](fundamentos-doo.md) · [Siguiente: Polimorfismo →](doo-polimorfismo.md)

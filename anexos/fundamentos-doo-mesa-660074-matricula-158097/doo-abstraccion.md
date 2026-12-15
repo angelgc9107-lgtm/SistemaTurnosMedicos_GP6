@@ -104,4 +104,12 @@ Otro ejemplo de abstracción del proyecto es la clase **`Persona`**, declarada `
 - **DIP (Inversión de Dependencias):** los módulos de alto nivel dependen de abstracciones. En el proyecto esto se aplica con `INotificadorCanal` (el servicio de notificación no depende de WhatsApp ni de Email concretos) y con `IEstrategiaVistaAgenda`.
 - **ISP (Segregación de Interfaces):** abstraer bien implica ofrecer interfaces chicas y específicas para cada cliente, en lugar de una interfaz enorme con métodos que algunos no usan.
 
+## 7. Relación con los patrones de diseño
+
+- **Factory Method:** el creador abstracto `CreadorTurno` define el método de creación sin decir qué tipo de turno concreto se construye.
+- **Strategy:** `IEstrategiaVistaAgenda` abstrae "cómo se muestra la agenda" (diaria, semanal) detrás de una interfaz común.
+- **Adapter:** `INotificadorCanal` abstrae el envío de confirmaciones; el sistema no conoce la API real de cada proveedor (WhatsApp, Email, SMS).
+
+En los tres casos, el patrón se apoya en una abstracción (clase abstracta o interfaz) para que el código cliente dependa del **qué** y no del **cómo**.
+
 [← Volver al índice](fundamentos-doo.md) · [Siguiente: Encapsulamiento →](doo-encapsulamiento.md)

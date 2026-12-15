@@ -166,4 +166,10 @@ public class ServicioNotificacion {
 - **LSP (Sustitución de Liskov):** para que el polimorfismo funcione, cualquier subclase tiene que poder reemplazar a la base. Todas las versiones de `notificar()` cumplen la misma postcondición (el destinatario recibe el mensaje), solo cambia el canal.
 - **DIP (Inversión de Dependencias):** `ServicioNotificacion` depende de la abstracción `INotificadorCanal` y no de `WhatsAppGateway` o `EmailGateway`. El polimorfismo permite inyectar cualquier implementación.
 
+## 7. Relación con los patrones de diseño
+
+- **Adapter (estructural):** cada adaptador traduce la interfaz común `INotificadorCanal` a la API concreta de su proveedor. El polimorfismo permite que `ServicioNotificacion` los trate a todos igual.
+- **Strategy (comportamiento):** `EstrategiaVistaDiaria` y `EstrategiaVistaSemanal` implementan `IEstrategiaVistaAgenda`; el sistema cambia la forma de mostrar la agenda intercambiando la estrategia, sin `if` por tipo de vista.
+- **Factory Method (creacional):** `crearTurno()` devuelve el tipo abstracto `Turno`, pero cada creador concreto instancia un tipo distinto; luego `calcularDuracion()` responde 30 o 15 minutos según la subclase real.
+
 [← Anterior: Herencia](doo-herencia.md) · [Volver al índice](fundamentos-doo.md)
