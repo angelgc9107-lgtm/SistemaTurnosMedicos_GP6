@@ -75,6 +75,7 @@ public class Agenda {
     public void reprogramarTurno(Turno turno, Date nuevaFecha, Time nuevaHora) { /* ... */ }
 }
 ```
+> Pseudocódigo con sintaxis de Java: ilustra el diseño del proyecto y no busca ser código compilable.
 
 ### Justificación técnica del código
 

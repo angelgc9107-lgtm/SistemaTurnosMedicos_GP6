@@ -121,7 +121,7 @@ Medico medico = new Medico("Ana", "López", "30111222", "1155550000",
 medico.getDatos();        // método HEREDADO de Persona, Medico no lo declara
 // new Persona(...);      // ERROR de compilación: Persona es abstracta
 ```
-
+> Pseudocódigo con sintaxis de Java: ilustra el diseño del proyecto y no busca ser código compilable.
 ### Justificación técnica del código
 
 **¿Cómo me doy cuenta en el código de que se está utilizando herencia?**
