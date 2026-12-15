@@ -82,10 +82,13 @@ public class Turno {
     }
 
     // Fecha y hora cambian juntas, como una sola operación de negocio.
-    public void actualizarFechaHora(Date nuevaFecha, Time nuevaHora) {
+        public void actualizarFechaHora(Date nuevaFecha, Time nuevaHora) {
+        if (!"Pendiente".equals(this.estado)) {
+            throw new IllegalStateException("Solo un turno Pendiente puede reprogramarse");
+        }
         this.fecha = nuevaFecha;
         this.hora = nuevaHora;
-        this.estado = "Reprogramado";
+        establecerEstado("Reprogramado");
     }
 }
 
