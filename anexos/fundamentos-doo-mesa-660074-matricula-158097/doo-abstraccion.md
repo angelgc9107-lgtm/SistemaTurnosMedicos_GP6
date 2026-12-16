@@ -1,14 +1,26 @@
 # Abstracción
 
-[← Volver al índice](fundamentos-doo.md)
-
-## 1. Explicación
-
 La **abstracción** consiste en representar un concepto del mundo real quedándonos solo con lo que es relevante para el sistema y ocultando los detalles de cómo se resuelve internamente. Una clase abstraída le muestra al resto del sistema **qué puede hacer** (sus métodos públicos, con nombres del negocio) y esconde **cómo lo hace**.
+
+Su importancia en el diseño orientado a objetos es que permite manejar la complejidad: cada clase trabaja con las demás a través de lo que ofrecen, sin depender de su funcionamiento interno. Así, un cambio en la implementación de una clase no obliga a modificar a quienes la usan.
 
 En el consultorio, la secretaria no necesita saber cómo se guarda internamente la lista de turnos ni cómo se verifica que una franja esté libre: solo necesita poder pedir "registrar un turno", "consultar disponibilidad" o "bloquear un rango horario". Eso es exactamente lo que ofrece la clase `Agenda`.
 
-## 2. Ejemplo en el proyecto
+**Relación con los principios SOLID:**
+
+- **SRP (Responsabilidad Única):** abstraer permite separar responsabilidades. En el proyecto, `ControlSistema` coordina, `Agenda` administra los turnos, `ValidadorDisponibilidad` valida y `GestorBloqueos` registra los bloqueos. Cada clase tiene un solo motivo de cambio.
+- **DIP (Inversión de Dependencias):** los módulos de alto nivel dependen de abstracciones y no de implementaciones concretas. En el proyecto se aplica con `INotificadorCanal` (el servicio de notificación no depende de un canal concreto) y con `IEstrategiaVistaAgenda`.
+- **ISP (Segregación de Interfaces):** una buena abstracción ofrece interfaces chicas y específicas para cada cliente, en lugar de una interfaz enorme con métodos que algunos no usan.
+
+**Relación con los patrones de diseño:** los tres patrones del proyecto se apoyan en una abstracción (clase abstracta o interfaz) para que el código cliente dependa del **qué** y no del **cómo**:
+
+- **Factory Method:** el creador abstracto `CreadorTurno` define el método de creación sin decir qué tipo de turno concreto se construye.
+- **Strategy:** `IEstrategiaVistaAgenda` abstrae "cómo se muestra la agenda" (diaria o semanal) detrás de una interfaz común.
+- **Adapter:** `INotificadorCanal` abstrae el envío de confirmaciones; el sistema no conoce la API real de cada proveedor externo.
+
+## Ejemplo en el proyecto
+
+### Clases seleccionadas
 
 El ejemplo elegido es el flujo del **CU-04 Bloquear horario**:
 
@@ -21,7 +33,7 @@ El ejemplo elegido es el flujo del **CU-04 Bloquear horario**:
 
 Para `ControlSistema`, la `Agenda` es una "caja negra" que sabe bloquear horarios. Si mañana cambia la forma de validar o de almacenar los bloqueos, `ControlSistema` no se entera.
 
-## 3. Diagrama de clases (capturas del proyecto)
+### Diagrama de clases
 
 Se utilizan las capturas de clases que ya existen en el repositorio, en la carpeta [`diagramas/01-diagrama-clases/capturas-pilares/`](../../diagramas/01-diagrama-clases/capturas-pilares/). Ambas clases pertenecen al [diagrama de clases final](../../diagramas/01-diagrama-clases/06-clases-diagrama-final.png).
 
@@ -37,9 +49,25 @@ Se utilizan las capturas de clases que ya existen en el repositorio, en la carpe
 
 > Ver captura en detalle: [poo-abstraccion-ejemplo-2.png](../../diagramas/01-diagrama-clases/capturas-pilares/poo-abstraccion-ejemplo-2.png)
 
-En el [diagrama de clases final](../../diagramas/01-diagrama-clases/06-clases-diagrama-final.png), `ControlSistema` se relaciona con `Agenda` mediante la asociación **"delega a"**, y `Agenda` se relaciona con `GestorBloqueos` y `ValidadorDisponibilidad` mediante asociaciones **"usa"**. `ControlSistema` no tiene relación directa con `GestorBloqueos` ni con `ValidadorDisponibilidad`: todo pasa por la abstracción `Agenda`. La captura de `GestorBloqueos` se encuentra en el anexo de [Encapsulamiento](doo-encapsulamiento.md).
+En el [diagrama de clases final](../../diagramas/01-diagrama-clases/06-clases-diagrama-final.png), `ControlSistema` se relaciona con `Agenda` mediante la asociación **"delega a"**, y `Agenda` se relaciona con `GestorBloqueos` y `ValidadorDisponibilidad` mediante asociaciones **"usa"**. `ControlSistema` no tiene relación directa con `GestorBloqueos` ni con `ValidadorDisponibilidad`: todo pasa por la abstracción `Agenda`.
 
-## 4. Fragmento de código
+### Justificación de las clases seleccionadas
+
+| Clase | Rol en la abstracción |
+| --- | --- |
+| `ControlSistema` | Cliente. Trabaja con la abstracción `Agenda` sin conocer su implementación. Coordina el caso de uso, no lo resuelve. |
+| `Agenda` | Abstracción principal. Representa la agenda del médico y expone solo operaciones del negocio: consultar disponibilidad, registrar, reprogramar y bloquear. |
+| `ValidadorDisponibilidad` | Detalle oculto. Encapsula las reglas para decidir si un rango es válido. |
+| `GestorBloqueos` | Detalle oculto. Administra los bloqueos de la agenda. |
+| `Resultado` | Abstracción de la respuesta: el cliente solo sabe si salió bien o mal y el mensaje, no cómo se calculó. |
+
+Otro ejemplo de abstracción del proyecto es la clase **`Persona`**, declarada abstracta: reúne lo esencial de cualquier persona del consultorio (nombre, apellido, DNI, contacto) y no se puede instanciar, porque en el sistema nunca existe "una persona" genérica, sino un `Paciente`, un `Medico` o una `Secretaria`.
+
+## Ejemplo de Código
+
+### Fragmento de código
+
+> Pseudocódigo con sintaxis de Java: ilustra el diseño del proyecto y no busca ser código compilable.
 
 ```java
 // Cliente: solo conoce QUÉ hace la Agenda, no CÓMO lo hace.
@@ -59,8 +87,13 @@ public class ControlSistema {
 // Abstracción: interfaz pública simple, detalle interno oculto.
 public class Agenda {
     private final List<Turno> listaTurnos = new ArrayList<>();
-    private final ValidadorDisponibilidad validador;   // colaborador oculto (asociación "usa")
-    private final GestorBloqueos gestorBloqueos;       // colaborador oculto
+    private final GestorBloqueos gestorBloqueos;            // colaborador oculto
+    private final ValidadorDisponibilidad validador;        // colaborador oculto (asociación "usa")
+
+    public Agenda(GestorBloqueos gestorBloqueos, ValidadorDisponibilidad validador) {
+        this.gestorBloqueos = gestorBloqueos;
+        this.validador = validador;
+    }
 
     public Resultado bloquearRango(RangoFechaHora rango, String motivo) {
         if (!validador.validarRango(rango)) {
@@ -71,11 +104,10 @@ public class Agenda {
     }
 
     public List<Turno> consultarDisponibilidad(String matricula, Date semana)  { /* ... */ }
-    public Turno registrarTurno(Map<String, Object> datos)                     { /* ... */ }
+    public Turno registrarTurno(Map datos)                                     { /* ... */ }
     public void reprogramarTurno(Turno turno, Date nuevaFecha, Time nuevaHora) { /* ... */ }
 }
 ```
-> Pseudocódigo con sintaxis de Java: ilustra el diseño del proyecto y no busca ser código compilable.
 
 ### Justificación técnica del código
 
@@ -83,34 +115,6 @@ public class Agenda {
   - El cliente (`ControlSistema`) invoca **un único método público** con nombre del dominio (`bloquearRango`), sin pasos intermedios.
   - Los colaboradores `ValidadorDisponibilidad` y `GestorBloqueos` son **atributos privados** de `Agenda`: `ControlSistema` no tiene referencias a ellos ni sabe que existen.
   - El método devuelve un objeto de alto nivel (`Resultado.ok(...)` / `Resultado.error(...)`) en lugar de estructuras internas como la lista de bloqueos.
-  - Si se reemplaza la lógica de validación, la firma `bloquearRango(rango, motivo)` no cambia y el cliente sigue compilando igual.
+  - Si se reemplaza la lógica de validación, la firma `bloquearRango(rango, motivo)` no cambia y el cliente no se modifica.
 - En UML, la abstracción se ve en que el cliente solo se relaciona con `Agenda` ("delega a") y nunca con las clases de detalle.
-- El atributo `validador` del código implementa la asociación "usa" entre `Agenda` y `ValidadorDisponibilidad` que figura en el diagrama final (en el diagrama aparece como relación y no como atributo).
-
-## 5. Justificación de las clases seleccionadas
-
-| Clase | Rol en la abstracción |
-| --- | --- |
-| `ControlSistema` | Cliente. Trabaja con la abstracción `Agenda` sin conocer su implementación. Coordina el caso de uso, no lo resuelve. |
-| `Agenda` | Abstracción principal. Representa la agenda del médico y expone solo operaciones del negocio: consultar disponibilidad, registrar, reprogramar y bloquear. |
-| `ValidadorDisponibilidad` | Detalle oculto. Encapsula las reglas para decidir si un rango es válido. |
-| `GestorBloqueos` | Detalle oculto. Administra los bloqueos de la agenda. |
-| `Resultado` | Abstracción de la respuesta: el cliente solo sabe si salió bien o mal y el mensaje, no cómo se calculó. |
-
-Otro ejemplo de abstracción del proyecto es la clase **`Persona`**, declarada `abstract`: reúne lo esencial de cualquier persona del consultorio (nombre, apellido, DNI) y no se puede instanciar, porque en el sistema nunca existe "una persona" genérica, sino un `Paciente`, un `Medico` o una `Secretaria`.
-
-## 6. Relación con SOLID
-
-- **SRP (Responsabilidad Única):** la abstracción permitió separar responsabilidades: `ControlSistema` coordina, `Agenda` administra turnos, `ValidadorDisponibilidad` valida y `GestorBloqueos` registra bloqueos. Cada clase tiene un solo motivo de cambio.
-- **DIP (Inversión de Dependencias):** los módulos de alto nivel dependen de abstracciones. En el proyecto esto se aplica con `INotificadorCanal` (el servicio de notificación no depende de WhatsApp ni de Email concretos) y con `IEstrategiaVistaAgenda`.
-- **ISP (Segregación de Interfaces):** abstraer bien implica ofrecer interfaces chicas y específicas para cada cliente, en lugar de una interfaz enorme con métodos que algunos no usan.
-
-## 7. Relación con los patrones de diseño
-
-- **Factory Method:** el creador abstracto `CreadorTurno` define el método de creación sin decir qué tipo de turno concreto se construye.
-- **Strategy:** `IEstrategiaVistaAgenda` abstrae "cómo se muestra la agenda" (diaria, semanal) detrás de una interfaz común.
-- **Adapter:** `INotificadorCanal` abstrae el envío de confirmaciones; el sistema no conoce la API real de cada proveedor (WhatsApp, Email, SMS).
-
-En los tres casos, el patrón se apoya en una abstracción (clase abstracta o interfaz) para que el código cliente dependa del **qué** y no del **cómo**.
-
-[← Volver al índice](fundamentos-doo.md) · [Siguiente: Encapsulamiento →](doo-encapsulamiento.md)
+- Todas las clases y métodos usados (`confirmarBloqueo`, `bloquearRango`, `validarRango`, `Resultado.ok/error`, `RangoFechaHora`) son los del diagrama de clases final. El atributo `validador` implementa en el código la asociación "usa" entre `Agenda` y `ValidadorDisponibilidad`, que en el diagrama figura como relación y no como atributo.

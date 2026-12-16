@@ -7,7 +7,7 @@
 
 - [feature/anexo-fundamentos-doo-matricula-156398] Se agrega la rama Mesa 645004 Matricula 156398 PR: [#224](https://github.com/angelgc9107-lgtm/SistemaTurnosMedicos_GP6/pull/224) — @LuchoBarrionuevo13 - Matricula 156398
 - [feature/anexo-fundamentos-doo-matricula-158097] Se agrega la rama feature de la mesa 645004, matricula 158097. PR: [#222](https://github.com/angelgc9107-lgtm/SistemaTurnosMedicos_GP6/pull/222) — Piastrellini - Matricula 158097
-- [feature/anexo-fundamentos-doo-matricula-158097-mesa-660074] Se agrega rama feature de la mesa 660074, matricula 158097. PR: [#225](https://github.com/angelgc9107-lgtm/SistemaTurnosMedicos_GP6/pull/225) — Piastrellini - Matricula 158097
+- [feature/anexo-fundamentos-doo-matricula-158097-mesa-660074] `[Diseño Orientado a Objetos][MESA N°660074][N°Matrícula 158097] Examen Final` PR: [#225](https://github.com/angelgc9107-lgtm/SistemaTurnosMedicos_GP6/pull/225) — Issue: [#226](https://github.com/angelgc9107-lgtm/SistemaTurnosMedicos_GP6/issues/226) — @Piastrellini (Thiago Piastrellini) - Matricula 158097
 
 ## [Released Segundo-Parcial] 2026-06-27
 
